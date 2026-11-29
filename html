@@ -1,0 +1,1394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BHUMI SURE | Smart Land Records</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green:#087c55;
+  --dark:#07563f;
+  --light:#e9f8f1;
+  --blue:#2563eb;
+  --text:#172b25;
+  --muted:#718078;
+  --bg:#f4f8f6;
+  --white:#ffffff;
+  --red:#dc4444;
+  --orange:#e99a22;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+
+.navbar {
+  height:76px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  box-shadow:0 2px 15px #1233;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  background:linear-gradient(135deg,#07855c,#19b879);
+  width:45px;
+  height:45px;
+  border-radius:13px;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+
+.brand h2 {
+  font-family:'Outfit';
+  color:var(--dark);
+  font-size:23px;
+  letter-spacing:1px;
+}
+
+.brand small {
+  display:block;
+  font-size:10px;
+  color:#83938b;
+  letter-spacing:2px;
+}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.role-btn {
+  border:1px solid #dce8e1;
+  background:white;
+  color:#53665c;
+  padding:10px 16px;
+  border-radius:9px;
+  font-weight:600;
+}
+
+.role-btn.active {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+
+.hero {
+  background:linear-gradient(120deg,#064e3b,#07865c 65%,#14a875);
+  color:white;
+  padding:65px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:380px;
+  height:380px;
+  border:55px solid #ffffff12;
+  border-radius:50%;
+  right:5%;
+  top:-130px;
+}
+
+.hero-content { max-width:650px; z-index:1; }
+
+.hero-label {
+  background:#ffffff20;
+  display:inline-block;
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  font-family:'Outfit';
+  font-size:clamp(35px,5vw,57px);
+  line-height:1.12;
+  margin-bottom:18px;
+}
+
+.hero h1 span { color:#a7f3d0; }
+
+.hero p {
+  color:#d5f4e6;
+  line-height:1.8;
+  max-width:560px;
+  font-size:15px;
+}
+
+.hero-button {
+  background:white;
+  color:var(--dark);
+  border:0;
+  padding:14px 23px;
+  border-radius:10px;
+  font-weight:700;
+  margin-top:25px;
+}
+
+.hero-art {
+  z-index:1;
+  width:230px;
+  height:230px;
+  background:#ffffff16;
+  border:1px solid #ffffff35;
+  border-radius:35px;
+  display:grid;
+  place-items:center;
+  font-size:100px;
+}
+
+.container {
+  width:90%;
+  max-width:1250px;
+  margin:35px auto;
+}
+
+.welcome {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.welcome h2 {
+  font-family:'Outfit';
+  font-size:27px;
+}
+
+.welcome p { color:var(--muted); margin-top:5px; font-size:13px; }
+
+.date-label {
+  background:white;
+  padding:12px 17px;
+  border-radius:10px;
+  color:#52645a;
+  font-size:13px;
+  border:1px solid #e3ece6;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:27px;
+}
+
+.stat-card {
+  background:white;
+  border-radius:15px;
+  padding:22px;
+  border:1px solid #e9efeb;
+  box-shadow:0 5px 18px #123308;
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.stat-icon {
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+
+.stat-card h2 {
+  font-family:'Outfit';
+  font-size:29px;
+  margin-top:17px;
+}
+
+.stat-card p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+
+.green { background:#e4f7ed; color:#07845b; }
+.blue { background:#eaf1ff; color:#2563eb; }
+.orange { background:#fff4df; color:#d88b15; }
+.red { background:#ffebeb; color:#dc4444; }
+
+.main-grid {
+  display:grid;
+  grid-template-columns:1.45fr 1fr;
+  gap:22px;
+}
+
+.panel {
+  background:white;
+  border:1px solid #e8eee9;
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px #123308;
+}
+
+.panel-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  gap:10px;
+}
+
+.panel-heading h3 {
+  font-family:'Outfit';
+  font-size:19px;
+}
+
+.panel-heading span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.upload-area {
+  border:2px dashed #9dd9bb;
+  background:#f4fcf7;
+  padding:35px 15px;
+  border-radius:13px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.upload-area:hover {
+  background:#e9f8ef;
+  border-color:var(--green);
+}
+
+.upload-icon { font-size:40px; margin-bottom:12px; }
+
+.upload-area h4 { margin-bottom:7px; }
+.upload-area p { font-size:12px; color:var(--muted); }
+
+.upload-area button {
+  margin-top:17px;
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:11px 19px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+#fileInput { display:none; }
+
+.document-row {
+  border:1px solid #e9efeb;
+  border-radius:11px;
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:13px;
+  gap:10px;
+}
+
+.document-info {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.document-icon {
+  background:#eaf1ff;
+  padding:11px;
+  border-radius:10px;
+  font-size:22px;
+}
+
+.document-info h4 { font-size:13px; }
+.document-info p { font-size:11px; color:var(--muted); margin-top:5px; }
+
+.status {
+  display:inline-block;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:10px;
+  font-weight:700;
+}
+
+.status.approved { background:#e3f8ed; color:#07844d; }
+.status.pending { background:#fff4dc; color:#b87912; }
+.status.flagged { background:#ffe8e8; color:#d33e3e; }
+.status.review { background:#eaf1ff; color:#2862c9; }
+
+.btn {
+  border:0;
+  border-radius:8px;
+  padding:10px 15px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.btn:hover { opacity:.85; transform:translateY(-1px); }
+
+.btn-primary { background:var(--green); color:white; }
+.btn-blue { background:#eaf1ff; color:#245cbd; }
+.btn-red { background:#ffe9e9; color:#d33e3e; }
+.btn-light { background:#eef3f0; color:#43564b; }
+.btn-orange { background:#fff1d7; color:#a56b0b; }
+
+.full { width:100%; }
+
+.info-box {
+  padding:14px;
+  background:#effaf3;
+  border-radius:10px;
+  color:#246a4c;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+.workflow {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.workflow-item {
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+}
+
+.workflow-icon {
+  min-width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#e9f7ef;
+  font-size:17px;
+}
+
+.workflow-item h4 { font-size:13px; }
+.workflow-item p { font-size:11px; color:var(--muted); margin-top:5px; line-height:1.6; }
+
+.field-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.field label {
+  font-size:11px;
+  color:var(--muted);
+  display:block;
+  margin-bottom:7px;
+}
+
+.field input, .field select, .field textarea {
+  width:100%;
+  border:1px solid #dfe8e2;
+  background:#fbfdfb;
+  padding:12px;
+  border-radius:8px;
+  font-size:13px;
+  outline:none;
+}
+
+.field input:focus, .field textarea:focus {
+  border-color:var(--green);
+}
+
+.field textarea { resize:vertical; min-height:85px; }
+
+.actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
+
+.table-wrap { overflow-x:auto; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:520px;
+}
+
+th {
+  text-align:left;
+  padding:13px 10px;
+  color:#75867c;
+  font-size:11px;
+  background:#f7faf8;
+}
+
+td {
+  padding:15px 10px;
+  font-size:12px;
+  border-bottom:1px solid #edf1ee;
+}
+
+td strong { color:#263d31; }
+
+.empty {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.hidden { display:none !important; }
+
+.footer {
+  background:#073f30;
+  color:#d7f1e4;
+  padding:27px 7%;
+  text-align:center;
+  font-size:12px;
+  line-height:2;
+  margin-top:45px;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#071c1480;
+  z-index:100;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+
+.modal.show { display:flex; }
+
+.modal-box {
+  background:white;
+  padding:26px;
+  width:100%;
+  max-width:530px;
+  border-radius:17px;
+  max-height:90vh;
+  overflow:auto;
+}
+
+.modal-box h2 { font-family:'Outfit'; margin-bottom:17px; }
+
+.modal-close {
+  float:right;
+  background:#edf3ef;
+  border:0;
+  width:30px;
+  height:30px;
+  border-radius:8px;
+}
+
+.scan-progress {
+  height:8px;
+  background:#e6eee9;
+  border-radius:10px;
+  overflow:hidden;
+  margin:17px 0;
+}
+
+.scan-progress div {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#07845b,#3bc88e);
+  transition:width .3s;
+}
+
+.toast {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:#073f30;
+  color:white;
+  padding:15px 22px;
+  border-radius:10px;
+  z-index:200;
+  box-shadow:0 5px 20px #0003;
+  font-size:13px;
+  display:none;
+}
+
+.toast.show { display:block; }
+
+@media(max-width:850px) {
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .main-grid { grid-template-columns:1fr; }
+  .hero-art { display:none; }
+}
+
+@media(max-width:550px) {
+  .navbar { padding:0 4%; height:68px; }
+  .brand h2 { font-size:18px; }
+  .role-btn { padding:8px; font-size:10px; }
+  .hero { padding:45px 6%; }
+  .stats { grid-template-columns:1fr 1fr; gap:10px; }
+  .stat-card { padding:14px; }
+  .container { width:94%; }
+  .panel { padding:16px; }
+  .field-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="brand">
+    <div class="logo">🏡</div>
+    <div>
+      <h2>BHUMI SURE</h2>
+      <small>SMART LAND RECORD SYSTEM</small>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <button class="role-btn active" id="citizenBtn" onclick="setRole('citizen')">👤 Citizen</button>
+    <button class="role-btn" id="officerBtn" onclick="setRole('officer')">🛡 Officer</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">✦ AI-ASSISTED DIGITAL LAND MANAGEMENT</div>
+    <h1>Land Records.<br><span>Made Smarter.</span></h1>
+    <p>
+      A smarter way to upload, process, validate and manage
+      land records. Bringing citizens and authorized officers
+      together through a transparent digital workflow.
+    </p>
+    <button class="hero-button" onclick="document.getElementById('mainDashboard').scrollIntoView({behavior:'smooth'})">
+      Explore Dashboard →
+    </button>
+  </div>
+  <div class="hero-art">🌱</div>
+</section>
+
+<!-- MAIN -->
+<main class="container" id="mainDashboard">
+
+  <div class="welcome">
+    <div>
+      <h2 id="welcomeTitle">Welcome, Citizen! 👋</h2>
+      <p id="welcomeDescription">Manage your land documents and track your applications.</p>
+    </div>
+    <div class="date-label" id="todayDate"></div>
+  </div>
+
+  <!-- STATISTICS -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-icon green">📁</span>
+        <span style="color:#07845b;font-size:11px">Documents</span>
+      </div>
+      <h2 id="totalCount">1</h2>
+      <p>Total applications</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-icon blue">✓</span>
+        <span style="color:#2563eb;font-size:11px">Verified</span>
+      </div>
+      <h2 id="approvedCount">0</h2>
+      <p>Approved applications</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-icon orange">⏳</span>
+        <span style="color:#d88b15;font-size:11px">Pending</span>
+      </div>
+      <h2 id="pendingCount">1</h2>
+      <p>Awaiting action</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-icon red">⚠</span>
+        <span style="color:#dc4444;font-size:11px">Flagged</span>
+      </div>
+      <h2 id="flaggedCount">0</h2>
+      <p>Needs officer review</p>
+    </div>
+  </section>
+
+  <!-- CITIZEN VIEW -->
+  <section id="citizenView">
+    <div class="main-grid">
+
+      <div>
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>📤 Upload Land Document</h3>
+            <span>New application</span>
+          </div>
+
+          <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📄</div>
+            <h4>Upload your land document</h4>
+            <p>Choose a PDF, JPG or PNG file</p>
+            <button type="button">Choose File</button>
+            <p style="margin-top:12px">Maximum demo file size: 10 MB</p>
+          </div>
+
+          <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg" onchange="handleUpload(event)">
+
+          <div class="info-box">
+            🔒 Your official land details cannot be edited directly by citizens.
+            Any correction must be submitted to an authorized officer.
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>📂 My Land Applications</h3>
+            <span id="applicationLabel">All records</span>
+          </div>
+          <div id="citizenDocuments"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>🔔 Application Updates</h3>
+          </div>
+          <div id="citizenNotifications" class="workflow">
+            <div class="workflow-item">
+              <div class="workflow-icon">📌</div>
+              <div>
+                <h4>Welcome to Bhumi Sure</h4>
+                <p>Upload your land document to begin the process.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>⚙ How It Works</h3>
+          </div>
+
+          <div class="workflow">
+            <div class="workflow-item">
+              <div class="workflow-icon">📤</div>
+              <div><h4>1. Document Upload</h4><p>Citizen uploads the land document securely.</p></div>
+            </div>
+            <div class="workflow-item">
+              <div class="workflow-icon">🤖</div>
+              <div><h4>2. AI Document Processing</h4><p>OCR extracts important details from the document.</p></div>
+            </div>
+            <div class="workflow-item">
+              <div class="workflow-icon">🔍</div>
+              <div><h4>3. Validation</h4><p>System checks for missing and inconsistent information.</p></div>
+            </div>
+            <div class="workflow-item">
+              <div class="workflow-icon">🛡</div>
+              <div><h4>4. Officer Verification</h4><p>Flagged records and correction requests are reviewed by officers.</p></div>
+            </div>
+            <div class="workflow-item">
+              <div class="workflow-icon">✅</div>
+              <div><h4>5. Final Decision</h4><p>Authorized officer approves or rejects the official record.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><h3>🔐 Citizen Permissions</h3></div>
+          <div class="workflow">
+            <div class="workflow-item"><div class="workflow-icon">👁</div><div><h4>View Details</h4><p>View extracted and verified information.</p></div></div>
+            <div class="workflow-item"><div class="workflow-icon">⬇</div><div><h4>Download</h4><p>Download available documents.</p></div></div>
+            <div class="workflow-item"><div class="workflow-icon">✓</div><div><h4>Confirm Information</h4><p>Confirm that the displayed details look correct.</p></div></div>
+            <div class="workflow-item"><div class="workflow-icon">📝</div><div><h4>Request Correction</h4><p>Send a correction request to the officer.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICER VIEW -->
+  <section id="officerView" class="hidden">
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h3>🛡 Government Officer Dashboard</h3>
+        <span class="status approved">Officer Mode</span>
+      </div>
+      <div class="info-box">
+        Authorized officer workspace. Review flagged applications,
+        citizen confirmation requests and correction requests.
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-icon orange">📋</div>
+        <h2 id="officerPending">1</h2>
+        <p>Pending review</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red">⚠</div>
+        <h2 id="officerFlagged">0</h2>
+        <p>Flagged records</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">📝</div>
+        <h2 id="officerCorrections">0</h2>
+        <p>Correction requests</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <h2 id="officerApproved">0</h2>
+        <p>Approved records</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h3>📑 Submitted Applications</h3>
+        <span>Officer review</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>APPLICATION</th>
+              <th>OWNER</th>
+              <th>SURVEY NO.</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="officerTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h3>📝 Citizen Correction Requests</h3>
+      </div>
+      <div id="correctionList">
+        <div class="empty">No correction requests yet.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <h2>🏡 BHUMI SURE</h2>
+  Smart Land Record Digitization & Validation System
+  <br>
+  AI-assisted document processing • Human verification • Digital transparency
+  <br>
+  <span style="color:#a8d7bd">College Project Demonstration | 2026</span>
+</footer>
+
+<!-- DOCUMENT DETAILS MODAL -->
+<div class="modal" id="detailsModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('detailsModal')">✕</button>
+    <h2>📄 Land Record Details</h2>
+    <div id="detailsContent"></div>
+  </div>
+</div>
+
+<!-- CORRECTION MODAL -->
+<div class="modal" id="correctionModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('correctionModal')">✕</button>
+    <h2>📝 Request Correction</h2>
+    <p style="font-size:12px;color:#718078;margin-bottom:20px">
+      Submit your correction request to the authorized officer.
+      Your official record will remain unchanged until approval.
+    </p>
+
+    <div class="field">
+      <label>Application ID</label>
+      <input id="correctionAppId" readonly>
+    </div>
+    <br>
+    <div class="field">
+      <label>Field requiring correction</label>
+      <select id="correctionField">
+        <option>Owner Name</option>
+        <option>Survey Number</option>
+        <option>Land Area</option>
+        <option>Village</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <br>
+    <div class="field">
+      <label>Reason for correction</label>
+      <textarea id="correctionReason" placeholder="Explain what needs to be corrected..."></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="submitCorrection()">Submit Request</button>
+      <button class="btn btn-light" onclick="closeModal('correctionModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCANNING MODAL -->
+<div class="modal" id="scanModal">
+  <div class="modal-box" style="text-align:center">
+    <div style="font-size:55px">🤖</div>
+    <h2>AI Document Processing</h2>
+    <p id="scanMessage" style="font-size:13px;color:#718078">
+      Preparing your document...
+    </p>
+    <div class="scan-progress"><div id="scanBar"></div></div>
+    <p id="scanPercent" style="font-size:12px;color:#087c55;font-weight:700">0%</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================================
+// BHUMI SURE - DEMO APPLICATION
+// ===================================
+
+let role = 'citizen';
+let selectedFile = null;
+let nextId = 1003;
+
+let applications = [
+  {
+    id:'BS1001',
+    owner:'Raj Kumar',
+    survey:'125/2',
+    area:'2 Acres',
+    village:'Coimbatore',
+    file:'Land_Record_Sample.pdf',
+    status:'pending',
+    flagged:false,
+    confirmed:false,
+    corrections:[]
+  }
+];
+
+let notifications = [
+  'Welcome to Bhumi Sure! Upload and manage your land documents.'
+];
+
+// DATE
+document.getElementById('todayDate').innerText =
+  '📅 ' + new Date().toLocaleDateString('en-IN',{
+    day:'numeric',month:'long',year:'numeric'
+  });
+
+// ROLE SWITCH
+function setRole(newRole) {
+  role = newRole;
+
+  document.getElementById('citizenView').classList.toggle('hidden',role!=='citizen');
+  document.getElementById('officerView').classList.toggle('hidden',role!=='officer');
+
+  document.getElementById('citizenBtn').classList.toggle('active',role==='citizen');
+  document.getElementById('officerBtn').classList.toggle('active',role==='officer');
+
+  document.getElementById('welcomeTitle').innerText =
+    role==='citizen' ? 'Welcome, Citizen! 👋' : 'Welcome, Officer! 🛡';
+
+  document.getElementById('welcomeDescription').innerText =
+    role==='citizen'
+    ? 'Manage your land documents and track your applications.'
+    : 'Review applications and manage verification requests.';
+
+  renderAll();
+}
+
+// FILE UPLOAD
+function handleUpload(event) {
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  const allowed = ['application/pdf','image/jpeg','image/png'];
+
+  if(!allowed.includes(file.type)) {
+    showToast('Please upload a PDF, JPG or PNG file.');
+    return;
+  }
+
+  if(file.size > 10*1024*1024) {
+    showToast('File size must be less than 10 MB.');
+    return;
+  }
+
+  selectedFile = file;
+  startScanning(file);
+}
+
+function startScanning(file) {
+  document.getElementById('scanModal').classList.add('show');
+
+  let progress = 0;
+
+  const timer = setInterval(()=>{
+    progress += 10;
+
+    document.getElementById('scanBar').style.width = progress+'%';
+    document.getElementById('scanPercent').innerText = progress+'%';
+
+    const messages = [
+      'Preparing document...',
+      'Reading document...',
+      'Extracting information...',
+      'Checking required fields...',
+      'Preparing validation result...'
+    ];
+
+    document.getElementById('scanMessage').innerText =
+      messages[Math.min(Math.floor(progress/20),4)];
+
+    if(progress>=100) {
+      clearInterval(timer);
+
+      setTimeout(()=>{
+        document.getElementById('scanModal').classList.remove('show');
+
+        // DEMONSTRATION DATA ONLY.
+        // Real OCR must be connected to a backend.
+        const newApp = {
+          id:'BS'+nextId++,
+          owner:'Sample Citizen',
+          survey:'125/2',
+          area:'2 Acres',
+          village:'Coimbatore',
+          file:file.name,
+          status:'pending',
+          flagged:false,
+          confirmed:false,
+          corrections:[]
+        };
+
+        applications.unshift(newApp);
+
+        notifications.unshift(
+          'Document uploaded: '+file.name+'. Demo extraction completed.'
+        );
+
+        renderAll();
+        showToast('Document uploaded! Demo extraction completed.');
+        selectedFile=null;
+        document.getElementById('fileInput').value='';
+      },500);
+    }
+  },180);
+}
+
+// STATUS LABEL
+function statusBadge(app) {
+  if(app.status==='approved')
+    return '<span class="status approved">Approved</span>';
+
+  if(app.status==='rejected')
+    return '<span class="status flagged">Rejected</span>';
+
+  if(app.status==='flagged')
+    return '<span class="status flagged">Flagged</span>';
+
+  if(app.status==='confirmed')
+    return '<span class="status review">Citizen Confirmed</span>';
+
+  if(app.status==='correction')
+    return '<span class="status pending">Correction Requested</span>';
+
+  return '<span class="status pending">Pending</span>';
+}
+
+// RENDER DASHBOARD
+function renderAll() {
+  const approved = applications.filter(a=>a.status==='approved').length;
+  const flagged = applications.filter(a=>a.status==='flagged').length;
+  const pending = applications.filter(a=>
+    ['pending','flagged','correction'].includes(a.status)
+  ).length;
+
+  document.getElementById('totalCount').innerText=applications.length;
+  document.getElementById('approvedCount').innerText=approved;
+  document.getElementById('pendingCount').innerText=pending;
+  document.getElementById('flaggedCount').innerText=flagged;
+
+  renderCitizen();
+  renderOfficer();
+}
+
+function renderCitizen() {
+  const container=document.getElementById('citizenDocuments');
+
+  if(!applications.length) {
+    container.innerHTML='<div class="empty">No applications uploaded yet.</div>';
+  } else {
+    container.innerHTML=applications.map(app=>`
+      <div class="document-row">
+        <div class="document-info">
+          <div class="document-icon">📄</div>
+          <div>
+            <h4>${escapeHTML(app.file)}</h4>
+            <p>${app.id} • ${escapeHTML(app.owner)}</p>
+            <div style="margin-top:7px">${statusBadge(app)}</div>
+          </div>
+        </div>
+        <button class="btn btn-blue" onclick="viewDetails('${app.id}')">View</button>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('citizenNotifications').innerHTML=
+    notifications.slice(0,5).map(n=>`
+      <div class="workflow-item">
+        <div class="workflow-icon">🔔</div>
+        <div><h4>Application Update</h4><p>${escapeHTML(n)}</p></div>
+      </div>
+    `).join('');
+}
+
+// OFFICER DASHBOARD
+function renderOfficer() {
+  const pending=applications.filter(a=>
+    ['pending','flagged','correction'].includes(a.status)
+  ).length;
+
+  const flagged=applications.filter(a=>a.status==='flagged').length;
+  const approved=applications.filter(a=>a.status==='approved').length;
+  const corrections=applications.filter(a=>
+    a.corrections && a.corrections.some(c=>c.status==='pending')
+  ).length;
+
+  document.getElementById('officerPending').innerText=pending;
+  document.getElementById('officerFlagged').innerText=flagged;
+  document.getElementById('officerApproved').innerText=approved;
+  document.getElementById('officerCorrections').innerText=corrections;
+
+  const tbody=document.getElementById('officerTable');
+
+  tbody.innerHTML=applications.map(app=>`
+    <tr>
+      <td><strong>${app.id}</strong></td>
+      <td>${escapeHTML(app.owner)}</td>
+      <td>${escapeHTML(app.survey)}</td>
+      <td>${statusBadge(app)}</td>
+      <td><button class="btn btn-blue" onclick="officerReview('${app.id}')">Review</button></td>
+    </tr>
+  `).join('');
+
+  const list=document.getElementById('correctionList');
+  const requests=[];
+
+  applications.forEach(app=>{
+    (app.corrections||[]).forEach((c,index)=>{
+      if(c.status==='pending') requests.push({app,c,index});
+    });
+  });
+
+  if(!requests.length) {
+    list.innerHTML='<div class="empty">No correction requests yet.</div>';
+  } else {
+    list.innerHTML=requests.map(({app,c,index})=>`
+      <div class="document-row">
+        <div>
+          <h4>${app.id} — ${escapeHTML(c.field)}</h4>
+          <p style="font-size:12px;color:#718078;margin-top:6px">
+            ${escapeHTML(c.reason)}
+          </p>
+          <span class="status pending">Waiting for officer</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="decideCorrection('${app.id}',${index},true)">Approve</button>
+          <button class="btn btn-red" onclick="decideCorrection('${app.id}',${index},false)">Reject</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+// VIEW DETAILS
+function viewDetails(id) {
+  const app=applications.find(a=>a.id===id);
+  if(!app) return;
+
+  const canConfirm = app.status==='pending' && !app.flagged;
+
+  document.getElementById('detailsContent').innerHTML=`
+    <div class="info-box">Application ID: <strong>${app.id}</strong></div>
+    <br>
+    <div class="field-grid">
+      <div class="field"><label>Owner Name</label><input readonly value="${escapeHTML(app.owner)}"></div>
+      <div class="field"><label>Survey Number</label><input readonly value="${escapeHTML(app.survey)}"></div>
+      <div class="field"><label>Land Area</label><input readonly value="${escapeHTML(app.area)}"></div>
+      <div class="field"><label>Village</label><input readonly value="${escapeHTML(app.village)}"></div>
+    </div>
+    <br>
+    <p style="font-size:12px;color:#718078">Document: ${escapeHTML(app.file)}</p>
+    <br>
+    <p>Current Status: ${statusBadge(app)}</p>
+    <div class="info-box">🔒 These fields are read-only. Citizens cannot directly edit official information.</div>
+    <div class="actions">
+      ${canConfirm?`<button class="btn btn-primary" onclick="confirmDetails('${app.id}')">✓ Confirm Details</button>`:''}
+      ${app.status!=='approved'?`<button class="btn btn-orange" onclick="openCorrection('${app.id}')">📝 Request Correction</button>`:''}
+      <button class="btn btn-blue" onclick="downloadDetails('${app.id}')">⬇ Download Details</button>
+    </div>
+  `;
+
+  document.getElementById('detailsModal').classList.add('show');
+}
+
+// CITIZEN CONFIRMATION
+function confirmDetails(id) {
+  const app=applications.find(a=>a.id===id);
+
+  if(!app || app.status!=='pending' || app.flagged) {
+    showToast('This application requires officer review.');
+    return;
+  }
+
+  app.confirmed=true;
+  app.status='confirmed';
+
+  notifications.unshift('You confirmed the details for '+id+'. Awaiting official review.');
+
+  closeModal('detailsModal');
+  renderAll();
+  showToast('Details confirmed. Sent for official verification.');
+}
+
+// CORRECTION REQUEST
+function openCorrection(id) {
+  document.getElementById('correctionAppId').value=id;
+  document.getElementById('correctionReason').value='';
+
+  closeModal('detailsModal');
+  document.getElementById('correctionModal').classList.add('show');
+}
+
+function submitCorrection() {
+  const id=document.getElementById('correctionAppId').value;
+  const app=applications.find(a=>a.id===id);
+  const reason=document.getElementById('correctionReason').value.trim();
+  const field=document.getElementById('correctionField').value;
+
+  if(!reason) {
+    showToast('Please enter a reason.');
+    return;
+  }
+
+  if(!app) return;
+
+  app.corrections=app.corrections||[];
+  app.corrections.push({
+    field,
+    reason,
+    status:'pending'
+  });
+
+  app.status='correction';
+
+  notifications.unshift('Correction request submitted for '+id+'.');
+
+  closeModal('correctionModal');
+  renderAll();
+  showToast('Correction request sent to officer!');
+}
+
+// OFFICER REVIEW
+function officerReview(id) {
+  const app=applications.find(a=>a.id===id);
+  if(!app) return;
+
+  document.getElementById('detailsContent').innerHTML=`
+    <div class="info-box">Officer review • ${app.id}</div>
+    <br>
+    <div class="field-grid">
+      <div class="field"><label>Owner Name</label><input readonly value="${escapeHTML(app.owner)}"></div>
+      <div class="field"><label>Survey Number</label><input readonly value="${escapeHTML(app.survey)}"></div>
+      <div class="field"><label>Land Area</label><input readonly value="${escapeHTML(app.area)}"></div>
+      <div class="field"><label>Village</label><input readonly value="${escapeHTML(app.village)}"></div>
+    </div>
+    <br>
+    <p style="font-size:12px">Uploaded file: ${escapeHTML(app.file)}</p>
+    <br>
+    <p>Current status: ${statusBadge(app)}</p>
+    <div class="info-box">Officer must check the original document before making a decision. This demonstration does not perform legal verification.</div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="officerDecision('${app.id}',true)">✓ Approve</button>
+      <button class="btn btn-red" onclick="officerDecision('${app.id}',false)">✕ Reject</button>
+      <button class="btn btn-light" onclick="closeModal('detailsModal')">Close</button>
+    </div>
+  `;
+
+  document.getElementById('detailsModal').classList.add('show');
+}
+
+function officerDecision(id,approved) {
+  const app=applications.find(a=>a.id===id);
+  if(!app) return;
+
+  app.status=approved?'approved':'rejected';
+
+  notifications.unshift(
+    'Officer '+(approved?'approved':'rejected')+' application '+id+'.'
+  );
+
+  closeModal('detailsModal');
+  renderAll();
+
+  showToast(approved?'Application approved!':'Application rejected.');
+}
+
+// CORRECTION DECISION
+function decideCorrection(id,index,approved) {
+  const app=applications.find(a=>a.id===id);
+  if(!app) return;
+
+  const request=app.corrections[index];
+  if(!request || request.status!=='pending') return;
+
+  if(approved) {
+    const newValue=prompt(
+      'Enter the verified new value for '+request.field+':'
+    );
+
+    if(newValue===null || !newValue.trim()) {
+      showToast('Enter a verified value to approve the correction.');
+      return;
+    }
+
+    // Only officer workflow can update the official field.
+    const fieldMap={
+      'Owner Name':'owner',
+      'Survey Number':'survey',
+      'Land Area':'area',
+      'Village':'village'
+    };
+
+    if(fieldMap[request.field]) {
+      app[fieldMap[request.field]]=newValue.trim();
+    }
+
+    request.status='approved';
+    app.status='approved';
+
+    notifications.unshift('Officer approved a correction for '+id+'.');
+    showToast('Correction approved and record updated.');
+  } else {
+    request.status='rejected';
+    app.status='rejected';
+
+    notifications.unshift('Officer rejected a correction for '+id+'.');
+    showToast('Correction request rejected.');
+  }
+
+  renderAll();
+}
+
+// DOWNLOAD
+function downloadDetails(id) {
+  const app=applications.find(a=>a.id===id);
+  if(!app) return;
+
+  const text=`
+BHUMI SURE - LAND RECORD DETAILS
+
+Application ID: ${app.id}
+Owner Name: ${app.owner}
+Survey Number: ${app.survey}
+Land Area: ${app.area}
+Village: ${app.village}
+Document: ${app.file}
+Status: ${app.status}
+
+This is a demonstration record, not an official land ownership certificate.
+`;
+
+  const blob=new Blob([text],{type:'text/plain'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download=app.id+'_Land_Record.txt';
+  a.click();
+
+  URL.revokeObjectURL(url);
+  showToast('Details downloaded.');
+}
+
+// MODAL
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+
+// TOAST
+function showToast(message) {
+  const toast=document.getElementById('toast');
+  toast.innerText=message;
+  toast.classList.add('show');
+
+  setTimeout(()=>toast.classList.remove('show'),3000);
+}
+
+// BASIC HTML ESCAPING
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,character=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[character]);
+}
+
+// INITIALIZE
+renderAll();
+
+</script>
+</body>
+</html>
